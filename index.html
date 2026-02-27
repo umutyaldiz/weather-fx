@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WeatherFX — Demo</title>
+<link rel="stylesheet" href="weather-fx.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: 'Georgia', serif;
+    transition: background 1.2s ease;
+  }
+  body.wfx-rain { background: #0a0e1a; }
+  body.wfx-snow { background: #0d1520; }
+
+  /* Vignette */
+  .vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      rgba(10,14,26,0.22) 0%,
+      rgba(10,14,26,0)    30%,
+      rgba(10,14,26,0)    70%,
+      rgba(10,14,26,0.5)  100%
+    );
+  }
+
+  /* Header */
+  .header {
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .brand {
+    color: rgba(255,255,255,0.12);
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+  }
+
+  /* Bottom panel */
+  .panel {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .api-hint {
+    color: rgba(255,255,255,0.18);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+  .api-hint code {
+    background: rgba(255,255,255,0.07);
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+  }
+</style>
+</head>
+<body class="wfx-rain">
+
+<!-- WeatherFX mounts its canvas here (body = fullscreen) -->
+<div class="vignette"></div>
+
+<div class="header">
+  <span class="brand">WeatherFX Plugin</span>
+
+  <!-- Mode toggle -->
+  <div class="wfx-toggle" id="modeToggle">
+    <button class="wfx-toggle-btn active" data-mode="rain">🌧 Yağmur</button>
+    <button class="wfx-toggle-btn"        data-mode="snow">❄️ Kar</button>
+  </div>
+</div>
+
+<div class="panel">
+  <!-- Controls panel -->
+  <div class="wfx-controls" id="controls">
+    <label>Yoğunluk
+      <input type="range" id="density" min="50" max="600" value="250">
+    </label>
+    <label>Rüzgar
+      <input type="range" id="wind" min="-3" max="3" value="0.5" step="0.1">
+    </label>
+    <label>Hız
+      <input type="range" id="speed" min="2" max="25" value="14">
+    </label>
+    <label class="wfx-snow-only">Boyut
+      <input type="range" id="snowSize" min="1" max="6" value="2.5" step="0.5">
+    </label>
+  </div>
+
+  <p class="api-hint">
+    <code>new WeatherFX(el, opts)</code> &nbsp;·&nbsp;
+    <code>.setMode('snow')</code> &nbsp;·&nbsp;
+    <code>.setOption('wind', 2)</code> &nbsp;·&nbsp;
+    <code>.destroy()</code>
+  </p>
+</div>
+
+<!-- Plugin -->
+<script src="weather-fx.js"></script>
+<script>
+  // ── Init ──────────────────────────────────────────────
+  const fx = new WeatherFX(document.body, {
+    mode:       'rain',
+    count:      250,
+    wind:       0.5,
+    speed:      14,
+    snowSize:   2.5,
+    fullscreen: true,
+    zIndex:     '0',
+  });
+
+  // ── Mode toggle ───────────────────────────────────────
+  document.querySelectorAll('.wfx-toggle-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.mode;
+
+      document.querySelectorAll('.wfx-toggle-btn')
+        .forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.body.className = `wfx-${mode}`;
+
+      fx.setMode(mode);
+
+      // Adjust slider ranges per mode
+      const speedEl = document.getElementById('speed');
+      speedEl.max   = mode === 'snow' ? '12' : '25';
+      speedEl.value = mode === 'snow' ? '4'  : '14';
+      fx.setOption('speed', +speedEl.value);
+    });
+  });
+
+  // ── Sliders ───────────────────────────────────────────
+  document.getElementById('density').addEventListener('input', e =>
+    fx.setOption('count', +e.target.value));
+
+  document.getElementById('wind').addEventListener('input', e =>
+    fx.setOption('wind', +e.target.value));
+
+  document.getElementById('speed').addEventListener('input', e =>
+    fx.setOption('speed', +e.target.value));
+
+  document.getElementById('snowSize').addEventListener('input', e =>
+    fx.setOption('snowSize', +e.target.value));
+</script>
+</body>
+</html>

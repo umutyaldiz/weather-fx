@@ -1,0 +1,152 @@
+/**
+ * WeatherFX — Optional CSS helpers
+ * Include this if you want to use the built-in control UI
+ * or the body-mode theming classes.
+ */
+
+/* ── Body mode classes (optional) ─────────────────────────────── */
+.wfx-rain { background: #0a0e1a; }
+.wfx-snow { background: #0d1520; }
+
+/* ── Canvas auto-fill helper ──────────────────────────────────── */
+.wfx-fullscreen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* ── Overlay vignette (optional, add .wfx-overlay to any div) ─── */
+.wfx-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(10,14,26,0.22) 0%,
+    rgba(10,14,26,0)    30%,
+    rgba(10,14,26,0)    70%,
+    rgba(10,14,26,0.5)  100%
+  );
+}
+
+/* ── Built-in control panel (.wfx-controls) ───────────────────── */
+.wfx-controls {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 22px;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 50px;
+  user-select: none;
+}
+
+.wfx-controls label {
+  color: rgba(255,255,255,0.55);
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  font-family: inherit;
+}
+
+.wfx-controls input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 80px;
+  height: 3px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.wfx-controls input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #7eb8f7;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(126,184,247,0.6);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.wfx-controls input[type="range"]::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: none;
+  background: #7eb8f7;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(126,184,247,0.6);
+}
+
+/* Snow mode thumb color override */
+.wfx-snow .wfx-controls input[type="range"]::-webkit-slider-thumb {
+  background: #c8e8ff;
+  box-shadow: 0 0 8px rgba(200,232,255,0.6);
+}
+
+/* ── Mode toggle (.wfx-toggle) ────────────────────────────────── */
+.wfx-toggle {
+  display: inline-flex;
+  gap: 4px;
+  padding: 5px;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 50px;
+}
+
+.wfx-toggle-btn {
+  border: none;
+  background: none;
+  color: rgba(255,255,255,0.45);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 7px 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.wfx-toggle-btn:hover {
+  color: rgba(255,255,255,0.7);
+  background: rgba(255,255,255,0.07);
+}
+
+.wfx-toggle-btn.active {
+  background: rgba(100,160,255,0.2);
+  color: #aad4ff;
+}
+
+.wfx-snow .wfx-toggle-btn.active {
+  background: rgba(200,230,255,0.18);
+  color: #e8f4ff;
+}
+
+/* ── Snow-only visibility helper ──────────────────────────────── */
+.wfx-snow-only {
+  transition: opacity 0.35s;
+}
+
+.wfx-rain .wfx-snow-only {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wfx-snow .wfx-snow-only {
+  opacity: 1;
+  pointer-events: all;
+}
