@@ -4,6 +4,8 @@ Canvas-based, performanslı yağmur & kar efekti plugin'i. Zero dependency, ~8KB
 
 ---
 
+[![Demo](https://img.shields.io/badge/Demo-Live-brightgreen)](https://www.umutyaldiz.com/weather-fx/)
+
 ## Dosyalar
 
 ```
